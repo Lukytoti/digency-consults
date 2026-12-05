@@ -47,7 +47,6 @@ export const metadata: Metadata = {
     images: [siteConfig.ogImage],
     creator: "@digencyconsults",
   },
-  alternates: { canonical: siteConfig.url },
   robots: { index: true, follow: true },
   icons: {
     icon: "/branding/digency-logo.png",

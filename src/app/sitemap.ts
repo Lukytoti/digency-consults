@@ -1,14 +1,13 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/site-config";
 import { blogPosts } from "@/data/blog";
-import { caseStudies } from "@/data/case-studies";
+import { projects } from "@/data/projects";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteConfig.url;
-  const now = new Date();
 
   const staticRoutes: MetadataRoute.Sitemap = [
-    "",
+    "/",
     "/about",
     "/services",
     "/portfolio",
@@ -18,9 +17,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/contact",
   ].map((p) => ({
     url: `${base}${p}`,
-    lastModified: now,
     changeFrequency: "monthly",
-    priority: p === "" ? 1 : 0.8,
+    priority: p === "/" ? 1 : 0.8,
   }));
 
   const blogRoutes: MetadataRoute.Sitemap = blogPosts.map((post) => ({
@@ -30,12 +28,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  const caseRoutes: MetadataRoute.Sitemap = caseStudies.map((c) => ({
-    url: `${base}/case-studies#${c.slug}`,
-    lastModified: now,
-    changeFrequency: "monthly",
-    priority: 0.7,
+  const portfolioRoutes: MetadataRoute.Sitemap = projects.map((project) => ({
+    url: `${base}/portfolio/${project.slug}`,
   }));
 
-  return [...staticRoutes, ...blogRoutes, ...caseRoutes];
+  return [...staticRoutes, ...blogRoutes, ...portfolioRoutes];
 }

@@ -6,6 +6,7 @@ import { ResultsSection } from "@/components/sections/ResultsSection";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/case-studies" },
   title: "Case Studies — Real Revenue from AI & CRM Systems",
   description:
     "In-depth case studies from Digency Consults: CRM rebuilds, AI voice agents, WhatsApp automation, webinar funnels and more.",

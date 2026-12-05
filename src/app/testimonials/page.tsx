@@ -4,6 +4,7 @@ import { SocialProofSection } from "@/components/sections/SocialProofSection";
 import { CTASection } from "@/components/sections/CTASection";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/testimonials" },
   title: "Testimonials — Real Feedback from Real Clients",
   description:
     "Founders, agencies and operators share what shipping AI & CRM infrastructure with Digency Consults actually felt like.",

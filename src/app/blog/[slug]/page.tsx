@@ -19,6 +19,7 @@ export function generateMetadata({
   const post = blogPosts.find((p) => p.slug === params.slug);
   if (!post) return { title: "Post not found" };
   return {
+    alternates: { canonical: `/blog/${post.slug}` },
     title: post.title,
     description: post.excerpt,
     openGraph: {

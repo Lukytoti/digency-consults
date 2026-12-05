@@ -75,7 +75,6 @@ Open http://localhost:3000.
 See [`.env.example`](./.env.example) for the full list. Key ones:
 
 ```bash
-NEXT_PUBLIC_SITE_URL=https://digencyconsults.com
 NEXT_PUBLIC_WHATSAPP_NUMBER=2348000000000
 NEXT_PUBLIC_CALENDAR_URL=https://calendly.com/digency-consults/strategy-call
 NEXT_PUBLIC_LINKEDIN_URL=https://www.linkedin.com/in/oluwatobi-olowookere-720b3610a/

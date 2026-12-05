@@ -12,6 +12,7 @@ import { certifications } from "@/data/certifications";
 import { LinkedInLogo } from "@/components/icons/BrandIcons";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "About Me — AI & CRM Infrastructure Engineer",
   description:
     "I'm Oluwatobi Olowookere, an AI & CRM Infrastructure Engineer building backend automation, CRM systems and revenue engines for businesses worldwide.",
