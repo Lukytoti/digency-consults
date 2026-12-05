@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { services } from "@/data/services";
 import { ServiceCard } from "@/components/cards/ServiceCard";
@@ -33,6 +34,12 @@ export default function ServicesPage() {
             integrated and shipped end-to-end. Pick the building blocks you
             need or ship the entire revenue engine.
           </p>
+          <Link
+            href="/services/ai-receptionist-plumbing-heating"
+            className="mt-5 inline-flex font-semibold text-electric underline underline-offset-4"
+          >
+            AI receptionist for UK plumbing and heating businesses
+          </Link>
         </div>
       </section>
 
