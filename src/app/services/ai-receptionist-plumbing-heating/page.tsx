@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowDown, ArrowUpRight, ChevronDown, CircleCheck } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
+import { CallDesk } from "./CallDesk";
+import s from "./landing.module.css";
 
 const path = "/services/ai-receptionist-plumbing-heating";
 const title = "AI Receptionist for UK Plumbers & Heating Engineers";
@@ -8,42 +11,16 @@ const description =
   "Catch missed and after-hours calls, route urgent enquiries and follow up in GoHighLevel. Set up for your plumbing or heating business by Lawrence Oluwatobi.";
 
 export const metadata: Metadata = {
-  title,
-  description,
+  title, description,
   alternates: { canonical: path },
-  openGraph: {
-    title,
-    description,
-    url: `${siteConfig.url}${path}`,
-    locale: "en_GB",
-    type: "website",
-  },
+  openGraph: { title, description, url: `${siteConfig.url}${path}`, locale: "en_GB", type: "website" },
 };
 
 const bookingUrl = siteConfig.contact.calendar;
-
-const examples = [
-  {
-    number: "01",
-    quote: "We’ve got no hot water. Can someone call me back?",
-    label: "Urgent enquiry",
-    outcome:
-      "Capture their postcode, callback number and the issue. If it meets your urgent-call rules, alert the person on call. If nobody is available, follow the fallback you agreed, without promising a visit.",
-  },
-  {
-    number: "02",
-    quote: "Can I book my annual boiler service?",
-    label: "Routine booking",
-    outcome:
-      "Confirm the address is in your service area. Offer a slot only if the calendar and booking rules allow it. Otherwise, log a callback so your office can confirm availability.",
-  },
-  {
-    number: "03",
-    quote: "I need a quote for a new boiler.",
-    label: "Quote enquiry",
-    outcome:
-      "Capture enough detail for a useful callback and assign the enquiry to your team. Record the next action in GoHighLevel so the lead doesn’t sit in a transcript.",
-  },
+const checks = [
+  ["Start with your phone line", "Keep your existing number where forwarding is supported. Start with the calls you miss, not a replacement for your office."],
+  ["Decide what happens after the ring", "Set your service area, booking rules and who takes urgent calls. Each enquiry gets a clear next step in GoHighLevel."],
+  ["Test it before anyone calls", "We test a routine job, a call outside your service area and an urgent handoff when nobody answers. You see where each one lands."],
 ];
 
 const questions = [
@@ -76,116 +53,63 @@ const questions = [
 
 export default function PlumbingHeatingReceptionistPage() {
   return (
-    <div className="bg-[#f6f0e5] text-[#211e1b]">
-      <section className="relative isolate overflow-hidden border-b border-[#211e1b]/15 pb-16 pt-28 sm:pb-24 sm:pt-36">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-16 top-16 -z-10 select-none font-display text-[16rem] font-bold leading-none text-[#b92e37]/5 sm:text-[27rem]"
-        >
-          01
-        </div>
-        <div className="container grid max-w-6xl items-end gap-12 lg:grid-cols-[1.35fr_1fr]">
-          <div>
-            <p className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-[#a0252d]">
-              Call answering &amp; GoHighLevel setup
-            </p>
-            <h1 className="max-w-3xl font-display text-4xl font-bold leading-[1.04] tracking-tight sm:text-6xl">
-              AI receptionist for UK plumbing and heating businesses
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed sm:text-xl">
-              When you’re on a job, the next caller shouldn’t have to try three
-              more plumbers.
-            </p>
-            <p className="mt-3 max-w-xl leading-relaxed text-[#514743]">
-              I’m Lawrence, an independent automation specialist. I connect your
-              phone line to GoHighLevel so a missed call can end with a callback
-              assigned, an urgent enquiry routed or a routine job booked.
-            </p>
-            <a
-              href={bookingUrl}
-              className="mt-7 inline-flex min-h-12 items-center rounded-md bg-[#a0252d] px-5 py-3 font-semibold text-white hover:bg-[#841f26] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
-            >
-              Book a 30-minute call
-            </a>
+    <div className={s.page}>
+      <section className={s.hero} aria-labelledby="trades-title">
+        <div className={s.shell + " " + s.heroGrid}>
+          <div className={s.pitch}>
+            <p className={s.kicker}><span />AI receptionist for UK trades</p>
+            <h1 id="trades-title">Catch the call.<br /><em>Keep the job.</em></h1>
+            <p className={s.lead}>AI call answering for UK plumbing and heating businesses, with the follow-up built into GoHighLevel.</p>
+            <p className={s.sub}>I’m Lawrence. I set up what happens when you can’t pick up, so your next enquiry becomes a callback, a booking or an alert to the right person.</p>
+            <div className={s.actions}>
+              <a className={s.primary} href={bookingUrl}>Book a 30-minute call <ArrowUpRight size={19} aria-hidden="true" /></a>
+              <a className={s.secondary} href="#call-example">Try the call examples <ArrowDown size={16} aria-hidden="true" /></a>
+            </div>
+            <p className={s.byline}>Independent setup <span /> Delivered remotely</p>
           </div>
-          <aside className="rounded-2xl border border-[#211e1b]/15 bg-[#211e1b] p-6 text-[#f6f0e5] shadow-xl sm:p-8">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#ff9699]">
-              Example workflow
-            </p>
-            <p className="mb-6 mt-3 font-display text-2xl font-bold">
-              From missed call to assigned callback
-            </p>
-            <ol className="divide-y divide-white/15 text-sm">
-              {[
-                ["01", "Call diverted", "Your team is busy or the office is closed."],
-                ["02", "Details captured", "Issue, postcode and callback number."],
-                ["03", "Next action assigned", "A GoHighLevel task goes to the right person."],
-              ].map(([number, label, detail]) => (
-                <li key={number} className="grid grid-cols-[2rem_1fr] gap-3 py-3">
-                  <span className="font-mono text-[#ff9699]">{number}</span>
-                  <span>
-                    <strong className="block">{label}</strong>
-                    <span className="text-[#ded3c6]">{detail}</span>
-                  </span>
-                </li>
-              ))}
-            </ol>
-          </aside>
+          <CallDesk />
         </div>
       </section>
 
-      <section className="container max-w-6xl py-14 sm:py-20" aria-labelledby="scenarios">
-        <h2 id="scenarios" className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
-          Three calls. Three different next steps.
-        </h2>
-        <p className="mt-3 max-w-xl text-[#514743]">
-          A boiler service, an urgent callback and a replacement quote shouldn’t
-          land in the same queue with the same instructions.
-        </p>
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {examples.map((example) => (
-            <article key={example.number} className="rounded-2xl border border-[#211e1b]/15 bg-white/40 p-5 sm:p-6">
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#a0252d]">
-                {example.number} / {example.label}
-              </p>
-              <h3 className="my-3 font-display text-xl font-bold">{example.quote}</h3>
-              <p className="leading-relaxed text-[#514743]">{example.outcome}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="border-y border-[#211e1b]/15 bg-white/35" aria-labelledby="questions">
-        <div className="container max-w-6xl py-14 sm:py-20">
-          <h2 id="questions" className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
-            Before you forward a single call
-          </h2>
-          <dl className="mt-8 max-w-3xl divide-y divide-[#211e1b]/15">
-            {questions.map(({ question, answer }) => (
-              <div key={question} className="py-5">
-                <dt className="font-display text-xl font-bold">{question}</dt>
-                <dd className="mt-2 leading-relaxed text-[#514743]">{answer}</dd>
-              </div>
+      <section className={s.setup} aria-labelledby="setup-title">
+        <div className={s.shell}>
+          <p className={s.kicker}><span />The setup</p>
+          <h2 id="setup-title">Your rules. Your phone number.<br />A clear next step.</h2>
+          <ol className={s.steps}>
+            {checks.map(([label,detail],i)=>(
+              <li key={label}>
+                <span className={s.stage}>0{i+1}</span><h3>{label}</h3><p>{detail}</p>
+              </li>
             ))}
-          </dl>
+          </ol>
         </div>
       </section>
 
-      <section className="container max-w-6xl py-14 sm:py-20">
-        <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
-          Where does your next missed call go?
-        </h2>
-        <p className="mb-6 mt-3 max-w-xl text-[#514743]">
-          Bring one example of a call your team missed. We’ll map what should
-          happen next and decide what’s worth automating.
-        </p>
-        <a href={bookingUrl} className="font-semibold text-[#a0252d] underline underline-offset-4">
-          Book a 30-minute call with Lawrence
-        </a>
-        <span className="mx-3 text-[#514743]" aria-hidden="true">/</span>
-        <Link href="/services" className="font-semibold text-[#514743] underline underline-offset-4">
-          Explore all services
-        </Link>
+      <section className={s.questions + " " + s.shell} aria-labelledby="questions-title">
+        <div>
+          <p className={s.kicker}><span />Before you switch on</p>
+          <h2 id="questions-title">The questions you’d ask on a call.</h2>
+          <p>What it can do, what it shouldn’t do, and where your enquiries go.</p>
+        </div>
+        <dl className={s.faq}>
+          {questions.map(({ question, answer }) => (
+            <div key={question}><dt><ChevronDown size={17} aria-hidden="true" />{question}</dt><dd>{answer}</dd></div>
+          ))}
+        </dl>
+      </section>
+
+      <section className={s.close} aria-labelledby="close-title">
+        <div className={s.shell + " " + s.closeGrid}>
+          <div>
+            <p className={s.kicker}><span />One missed call is enough to start</p>
+            <h2 id="close-title">Where does your next missed call go?</h2>
+            <p>Bring an example. We’ll work out who should get it, what they need to know and what’s worth automating.</p>
+          </div>
+          <div className={s.closeActions}>
+            <a href={bookingUrl} className={s.primary}>Book a 30-minute call <ArrowUpRight size={19} aria-hidden="true" /></a>
+            <Link href="/services" className={s.back}><CircleCheck size={16} aria-hidden="true" /> Explore all services</Link>
+          </div>
+        </div>
       </section>
     </div>
   );
