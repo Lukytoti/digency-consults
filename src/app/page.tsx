@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Hero } from "@/components/sections/Hero";
 import { ToolStackSection } from "@/components/sections/ToolStackSection";
 import { ProblemsSection } from "@/components/sections/ProblemsSection";
@@ -52,6 +53,14 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <Hero />
+      <aside className="container my-5 max-w-6xl">
+        <Link
+          href="/services/ai-receptionist-plumbing-heating"
+          className="block rounded-xl border border-[#a0252d]/25 bg-[#f6f0e5] px-5 py-4 font-semibold text-[#a0252d] hover:underline"
+        >
+          On the tools? See AI call answering for UK plumbers and heating engineers.
+        </Link>
+      </aside>
       <ToolStackSection />
       <ProblemsSection />
       <ServicesSection limit={6} />
