@@ -5,6 +5,7 @@ import { siteConfig } from "@/lib/site-config";
 import { WhatsAppLogo, LinkedInLogo } from "@/components/icons/BrandIcons";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contact" },
   title: "Contact / Book a Call — Digency Consults",
   description:
     "Book a free strategy call or send a message. I personally reply to every inquiry within 24 hours.",

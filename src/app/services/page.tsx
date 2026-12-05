@@ -8,6 +8,7 @@ import { ServiceIcon } from "@/components/icons/ServiceIcons";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/services" },
   title: "Services — GoHighLevel, n8n, AI Voice & WhatsApp Automation",
   description:
     "End-to-end AI & CRM infrastructure: GoHighLevel CRM setup, n8n automation, AI voice agents, WhatsApp AI, sales funnels, websites and email/SMS automation.",

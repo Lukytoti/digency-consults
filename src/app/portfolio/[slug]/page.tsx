@@ -18,6 +18,7 @@ export function generateMetadata({ params }: Props): Metadata {
   const project = projects.find((p) => p.slug === params.slug);
   if (!project) return { title: "Project Not Found" };
   return {
+    alternates: { canonical: `/portfolio/${project.slug}` },
     title: `${project.title} — Portfolio`,
     description: project.solution,
   };

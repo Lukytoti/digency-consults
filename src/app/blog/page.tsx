@@ -8,6 +8,7 @@ import { CTASection } from "@/components/sections/CTASection";
 import { NewsletterForm } from "@/components/forms/NewsletterForm";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/blog" },
   title: "Blog — AI, CRM, Funnels & Automation Playbooks",
   description:
     "Tactical playbooks on GoHighLevel, n8n, AI voice agents, WhatsApp automation and high-converting funnels.",

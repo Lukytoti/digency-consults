@@ -5,8 +5,8 @@ export const siteConfig = {
     "AI & CRM Infrastructure Engineer building backend automation, CRM systems and revenue engines.",
   description:
     "I help businesses build websites, sales funnels, CRM systems and AI automations using GoHighLevel, n8n, OpenAI, WhatsApp and email — so they can capture leads, follow up automatically and close more clients.",
-  url:
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://digencyconsults.com",
+  // Use the public domain for search metadata, including in preview builds.
+  url: "https://www.digencyconsults.co.uk",
   ogImage: "/og.png",
   founder: {
     name: "Oluwatobi Olowookere",

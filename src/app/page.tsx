@@ -12,6 +12,11 @@ import { CertificationsPreview } from "@/components/sections/CertificationsPrevi
 import { FAQ } from "@/components/sections/FAQ";
 import { CTASection } from "@/components/sections/CTASection";
 import { siteConfig } from "@/lib/site-config";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function HomePage() {
   const jsonLd = {
