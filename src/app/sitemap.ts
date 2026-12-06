@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/about",
     "/services",
     "/services/ai-receptionist-plumbing-heating",
+    "/work",
     "/portfolio",
     "/case-studies",
     "/testimonials",
