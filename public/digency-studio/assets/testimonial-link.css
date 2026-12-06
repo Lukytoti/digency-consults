@@ -1,0 +1,30 @@
+.testimonial-link {
+  scroll-margin-top: 7rem;
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr) auto;
+  align-items: center;
+  gap: clamp(.65rem, 2vw, 1rem);
+  width: min(100%, 31rem);
+  margin: clamp(1.25rem,3vw,2rem) 0 0;
+  padding: .8rem clamp(.7rem,2vw,1rem);
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+  box-sizing: border-box;
+}
+.testimonial-link:hover { border-color: #ffb8b4; }
+.testimonial-link:focus-visible { outline: 3px solid #a21b32; outline-offset: 4px; }
+.testimonial-link__play {
+  width: 2.45rem;
+  height: 2.45rem;
+  border: 1px solid #ffb8b4;
+  border-radius: 50%;
+  color: #ffb8b4;
+  display: grid;
+  place-items: center;
+}
+.testimonial-link__copy { display: grid; gap: .2rem; line-height: 1.25; }
+.testimonial-link__copy strong { font-size: 1rem; }
+.testimonial-link__copy > span { color: #e6d8ca; font-size: .8125rem; }
+.testimonial-link__arrow { color: #ffb8b4; font-size: 1.1rem; }
