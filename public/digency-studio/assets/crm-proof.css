@@ -1,0 +1,25 @@
+.funnel-case { align-items: start; }
+.funnel-map { margin: 0; padding: clamp(1rem,3.2vw,2.1rem); background: #efe4d6; border-top: 3px solid var(--red); min-width: 0; }
+.funnel-map figcaption { font-size: clamp(1.12rem,2vw,1.5rem); font-weight: 760; line-height: 1.15; }
+.funnel-map .mini { color: var(--red-deep); margin: 1rem 0 .5rem; }
+.funnel-inputs { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: .28rem; }
+.funnel-inputs span { text-align: center; padding: .43rem 0; border: 1px solid var(--line); background: var(--white); color: var(--red-deep); font-weight: 750; font-size: .78rem; font-variant-numeric: tabular-nums; }
+.funnel-connector { height: 1.5rem; width: 50%; margin: .2rem auto 0; border: 1px solid var(--red); border-bottom: 0; position: relative; }
+.funnel-connector::after { content: ""; position: absolute; top: 0; left: 50%; height: 100%; border-inline-start: 1px solid var(--red); }
+.funnel-map ol { margin: 0; padding: .2rem 0 0 1.4rem; font-weight: 680; }
+.funnel-map li { padding: .44rem 0; border-bottom: 1px solid var(--line); }
+.funnel-map li::marker { color: var(--red-deep); }
+.funnel-map .funnel-note { font-size: .82rem; }
+.funnel-qa { grid-column: 1/-1; border-top: 1px solid var(--line); padding-top: .8rem; }
+.funnel-qa p, .followup-guide p, .followup-guide li { max-width: 70ch; }
+.followup-guide { max-width: 53rem; padding-block: clamp(2.5rem,5vw,5rem); }
+.followup-guide h1 { font-size: clamp(2.45rem,5.3vw,4.65rem); }
+.followup-guide h2 { font-size: clamp(1.65rem,3.2vw,2.95rem); }
+.followup-guide section { border-top: 1px solid var(--line); padding-top: 1.55rem; margin-top: 2rem; }
+.followup-guide li { margin-block: .7rem; }
+.guide-summary { background: #efe4d6; border-inline-start: 3px solid var(--red); padding: 1rem 1.15rem; }
+.guide-summary .button { margin-top: .3rem; }
+.guide-tests { margin-bottom: 1.4rem; }
+.guide-tests div { padding: .7rem 0; border-bottom: 1px solid var(--line); }
+.guide-tests dt { font-weight: 750; }
+.guide-tests dd { margin-inline-start: 0; color: var(--muted); }

@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/case-studies",
     "/testimonials",
     "/blog",
+    "/blog/gohighlevel-stop-follow-ups",
     "/contact",
   ].map((p) => ({
     url: `${base}${p}`,
