@@ -56,3 +56,94 @@
 @media(max-width:690px){.booking-section{scroll-margin-top:5.5rem}.calendar-alternative{justify-self:start}}
 
 .testimonial-player{display:block;width:min(100%,24rem);aspect-ratio:9/16;max-height:40rem;justify-self:center;background:#140f0e;border:0}.video-testimonial a{color:var(--paper);text-underline-offset:.22em}
+
+/* Let the portrait define its own frame, not the height of the adjacent copy. */
+.hero .portrait{
+  align-self:center;
+  width:100%;
+  max-width:30rem;
+  margin-inline:auto 0;
+  padding:0;
+  background:var(--white);
+  border:1px solid var(--line);
+  border-bottom:2px solid var(--red);
+}
+.hero .portrait figcaption{
+  margin:0;
+  align-items:baseline;
+  gap:.3rem .7rem;
+  padding:.75rem .9rem;
+}
+.hero .portrait figcaption strong{font-weight:760}
+.hero .portrait figcaption span{font-size:.84rem}
+.hero-cinematic .portrait-frame{
+  aspect-ratio:5 / 6;
+  overflow:hidden;
+}
+.hero-cinematic .portrait-frame img{
+  height:100%;
+  aspect-ratio:auto;
+  object-fit:cover;
+  object-position:52% 46%;
+}
+@media (min-width:921px){
+  .hero-cinematic .hero-grid{
+    grid-template-columns:minmax(0,1.24fr) minmax(0,.92fr);
+    column-gap:clamp(2.5rem,5.1vw,5.25rem);
+  }
+}
+@media (max-width:690px){
+  .hero .portrait{max-width:none;margin-inline:0}
+  .hero-cinematic .portrait-frame{aspect-ratio:1}
+}
+
+/* Two event strips turn the portrait into a visual call-to-callback story. */
+.hero-cinematic .portrait-flow{
+  position:relative;
+  border-bottom:1px solid var(--line);
+}
+.hero-cinematic .portrait-flow .portrait-frame{aspect-ratio:1}
+.portrait-event{
+  min-width:0;
+  display:grid;
+  align-items:center;
+  gap:.65rem;
+  padding:.76rem .9rem;
+  position:relative;
+  overflow:hidden;
+}
+.portrait-event span{display:block;font-size:.70rem;font-weight:780;letter-spacing:.085em;text-transform:uppercase;line-height:1.25;margin-bottom:.26rem}
+.portrait-event strong{display:block;font-size:clamp(.88rem,1.27vw,1.08rem);font-weight:740;line-height:1.19}
+.portrait-event--incoming{
+  grid-template-columns:minmax(0,1.4fr) minmax(3.25rem,.75fr);
+  background:var(--ink);
+  color:var(--paper);
+}
+.portrait-event--incoming span,.portrait-wave{color:#ffb6ab}
+.portrait-wave{width:100%;overflow:visible}
+.portrait-wave-line{stroke-dasharray:1;stroke-dashoffset:0}
+.portrait-event--assigned{
+  grid-template-columns:2rem minmax(0,1fr) auto;
+  background:#eadbc8;
+  color:var(--ink);
+  border-top:1px solid var(--line);
+  box-shadow:inset 3px 0 var(--red);
+}
+.portrait-event--assigned span,.portrait-check{color:var(--red-deep)}
+.portrait-check{width:2rem}
+.portrait-check path{stroke-dasharray:1;stroke-dashoffset:0}
+.portrait-receipt{width:2.6rem;height:1rem;opacity:.7;background:repeating-linear-gradient(90deg,var(--red-deep) 0 1px,transparent 1px 4px,var(--red-deep) 4px 6px,transparent 6px 9px)}
+@media(prefers-reduced-motion:no-preference){
+  .portrait-wave-line{animation:portrait-call-draw 1100ms cubic-bezier(.2,.65,.26,1) 180ms both}
+  .portrait-event--assigned::after{position:absolute;content:"";inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 25%,#fff7ebad,transparent 73%);animation:portrait-ticket-scan 800ms ease-out 1300ms both}
+  .portrait-check path{animation:portrait-call-draw 550ms cubic-bezier(.2,.65,.26,1) 1570ms both}
+}
+@keyframes portrait-call-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes portrait-ticket-scan{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@media(max-width:690px){
+  .portrait-event{padding:.61rem .68rem}
+  .portrait-event--incoming{grid-template-columns:minmax(0,1.75fr) minmax(2.75rem,.7fr)}
+  .portrait-receipt{width:1.75rem}
+}
+
+.portrait-core{margin:0;min-width:0}
