@@ -1,6 +1,23 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  async headers() {
+    // Source files are reachable as assets, but HTML aliases are not index targets.
+    return [{ source: "/digency-studio/:page(index|about|services|work).html", headers: [{ key: "X-Robots-Tag", value: "noindex" }] }];
+  },
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: "/", destination: "/digency-studio/index.html" },
+        { source: "/about", destination: "/digency-studio/about.html" },
+        { source: "/services", destination: "/digency-studio/services.html" },
+        { source: "/work", destination: "/digency-studio/work.html" },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
+
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
