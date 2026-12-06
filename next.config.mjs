@@ -3,7 +3,7 @@ const nextConfig = {
   reactStrictMode: true,
   async headers() {
     // Source files are reachable as assets, but HTML aliases are not index targets.
-    return [{ source: "/digency-studio/:page(index|about|services|work|gohighlevel|gohighlevel-followups).html", headers: [{ key: "X-Robots-Tag", value: "noindex" }] }];
+    return [{ source: "/digency-studio/:page(index|about|services|work|gohighlevel|gohighlevel-followups|gohighlevel-buyers-guide|privacy).html", headers: [{ key: "X-Robots-Tag", value: "noindex" }] }];
   },
   async rewrites() {
     return {
@@ -14,6 +14,8 @@ const nextConfig = {
         { source: "/work", destination: "/digency-studio/work.html" },
         { source: "/services/gohighlevel-crm-automation", destination: "/digency-studio/gohighlevel.html" },
         { source: "/blog/gohighlevel-stop-follow-ups", destination: "/digency-studio/gohighlevel-followups.html" },
+        { source: "/blog/what-is-gohighlevel", destination: "/digency-studio/gohighlevel-buyers-guide.html" },
+        { source: "/privacy", destination: "/digency-studio/privacy.html" },
       ],
       afterFiles: [],
       fallback: [],

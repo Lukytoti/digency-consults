@@ -38,6 +38,7 @@ export function Footer() {
               { label: "Case Studies", href: "/case-studies" },
               { label: "Blog", href: "/blog" },
               { label: "Contact", href: "/contact" },
+              { label: "Privacy", href: "/privacy" },
             ].map((l) => (
               <li key={l.href}>
                 <Link

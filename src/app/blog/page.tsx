@@ -40,6 +40,11 @@ export default function BlogPage() {
 
       <section className="pb-20">
         <div className="container grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <Link href="/blog/what-is-gohighlevel" className="group rounded-2xl glass-card p-6 transition hover:-translate-y-1">
+            <p className="text-xs font-semibold text-electric">Ad · GoHighLevel buyer’s guide</p>
+            <h2 className="mt-3 font-display text-xl font-semibold text-slate-900 dark:text-white">What is GoHighLevel? A practical guide for service businesses</h2>
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">See how lead capture, follow-up and bookings fit together, what they cost, and when a simpler tool is enough.</p>
+          </Link>
           <Link href="/blog/gohighlevel-stop-follow-ups" className="group rounded-2xl glass-card overflow-hidden p-6 transition hover:-translate-y-1">
             <p className="text-xs font-semibold text-electric">GoHighLevel · Workflow guide</p>
             <h2 className="mt-3 font-display text-xl font-semibold text-slate-900 dark:text-white">How to stop GoHighLevel follow-ups after a reply or booking</h2>
