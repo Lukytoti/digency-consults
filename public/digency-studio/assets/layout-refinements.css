@@ -1,0 +1,47 @@
+/* Editorial rhythm: reserve room for navigation and proof, not empty columns. */
+.subhead--indexed {
+  display: grid;
+  grid-template-columns: minmax(0, 1.28fr) minmax(16rem, .72fr);
+  align-items: center;
+  gap: clamp(1.75rem, 7vw, 6.5rem);
+  padding-block: clamp(2.5rem, 5.2vw, 5rem);
+}
+.subhead--indexed h1 { font-size: clamp(3rem, 6.4vw, 6.5rem); }
+.subhead--indexed .lead { margin-block: 0; }
+.jump-panel { border-top: 3px solid var(--red); background: #efe4d6; padding: clamp(1rem, 2vw, 1.65rem); min-width: 0; }
+.jump-panel .eyebrow { margin: 0 0 .9rem; }
+.jump-panel ol { padding: 0; margin: 0; list-style: none; }
+.jump-panel li { border-top: 1px solid var(--line); }
+.jump-panel a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .75rem; padding: .78rem .1rem; color: var(--ink); text-decoration: none; }
+.jump-panel a:hover, .jump-panel a:focus-visible { background: var(--white); }
+.jump-num, .jump-arrow { color: var(--red-deep); font-weight: 760; }
+.jump-num { font-size: .74rem; font-variant-numeric: tabular-nums; }
+.jump-arrow { font-size: 1.1rem; }
+.jump-name { display: grid; gap: .14rem; line-height: 1.25; min-width: 0; }
+.jump-name small { color: var(--muted); line-height: 1.35; font-size: .82rem; }
+.case-study, .service-detail { padding-block: clamp(2.05rem, 4.25vw, 4rem); gap: clamp(1rem,4.3vw,4.25rem); }
+.case-study { align-items: center; }
+.case-study p:last-child, .service-detail p:last-child { margin-bottom: 0; }
+.feature, .contact-band, .offer-strip, .projects, .faq, .testimonials, .booking-section { padding-block: clamp(2.5rem, 5.3vw, 5rem); }
+.more-work { padding-block: clamp(1.65rem, 3.3vw, 3rem); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .65rem 1.75rem; }
+.more-work h2 { font-size: clamp(1.85rem, 3.2vw, 2.85rem); }
+.more-work p:last-child { margin: .55rem 0 0; color: var(--muted); }
+#seven-funnels, #qualification, #client-feedback, #receptionist, #crm, #custom { scroll-margin-top: 7rem; }
+.about .portrait { align-self: center; width: 100%; max-width: 27rem; justify-self: center; }
+.about.hero { padding-block: clamp(2.35rem, 4.6vw, 4.7rem); }
+.testimonials .section-head { grid-template-columns: minmax(0,1fr) auto; }
+.reviews-grid { gap: clamp(1.05rem, 2.6vw, 2.2rem); }
+.review-shot { position: relative; display: block; margin-top: .65rem; color: var(--white); background: #1a1a1a; border: 1px solid #4d433b; text-decoration: none; }
+.review-shot img { display: block; width: 100%; height: auto; aspect-ratio: 2.17; object-fit: contain; background: #1a1a1a; }
+.review-shot span { display: block; padding: .42rem .55rem; font-size: .78rem; color: #ffcfbd; border-top: 1px solid #4d433b; }
+.review-shot:hover span { text-decoration: underline; }
+.review-shot:focus-visible, .jump-panel a:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+.reviews-grid blockquote { margin-block: .7rem .75rem; }
+@media (max-width: 760px) {
+  .subhead--indexed { grid-template-columns: minmax(0,1fr); gap: 1.35rem; }
+  .subhead--indexed h1 { font-size: clamp(2.6rem,9.6vw,4.5rem); }
+  .testimonials .section-head { grid-template-columns: 1fr; justify-items: start; }
+  .reviews-grid { grid-template-columns: minmax(0,1fr); }
+  .reviews-grid figure { width: min(100%, 36rem); }
+  #seven-funnels, #qualification, #client-feedback, #receptionist, #crm, #custom { scroll-margin-top: 5.7rem; }
+}
